@@ -1,5 +1,6 @@
 /**
  * Golf scoring utilities for handicap calculations and scorecard formatting
+ * This module provides comprehensive golf scoring functionality for tracking player performance.
  */
 
 export interface HoleInfo {
