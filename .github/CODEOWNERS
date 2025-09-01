@@ -1,0 +1,18 @@
+# Global owners
+* @trackman/dev-champions
+
+# Source code owners
+src/ @trackman/dev-champions @your-alias
+tests/ @trackman/dev-champions @your-alias
+
+# CI/CD and security configurations
+.github/ @trackman/dev-champions @trackman/platform-team
+.github/workflows/ @trackman/platform-team
+
+# Documentation
+*.md @trackman/dev-champions
+SECURITY.md @trackman/platform-team @trackman/security-team
+
+# Package and dependency management
+package*.json @trackman/platform-team
+tsconfig*.json @trackman/dev-champions
