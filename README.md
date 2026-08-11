@@ -1,50 +1,70 @@
-# GitHub Enterprise + Copilot Demo
+# Enterprise Dev Workflow Demo
 
-A small TypeScript project demonstrating GitHub Enterprise features with Copilot, Azure Boards integration, and security best practices.
+A deliberately small TypeScript project used to demonstrate what a **well-governed GitHub Enterprise repository** looks like in practice: Copilot in the loop, branch protection, automated security scanning, and Azure Boards traceability — all wired up on a codebase small enough to read in one sitting.
 
-## Purpose
+The domain (golf handicap scoring) is intentionally trivial. The point is everything around the code.
 
-This repository showcases:
-- GitHub Copilot value in IDE with code generation and testing
-- GitHub repository workflows with branch protection and PR reviews
-- Azure Boards linking with work item references
-- Basic security features: Dependabot, CodeQL, and secret scanning
+## What it demonstrates
 
-## Quick Start
+| Capability | Where to look |
+|---|---|
+| CI on every push and PR | [`.github/workflows/ci.yml`](.github/workflows/ci.yml) |
+| CodeQL static analysis | [`.github/workflows/codeql.yml`](.github/workflows/codeql.yml) |
+| Dependabot + auto-merge for patch updates | [`.github/dependabot.yml`](.github/dependabot.yml), [`dependabot-auto-merge.yml`](.github/workflows/dependabot-auto-merge.yml) |
+| Mandatory review routing | [`.github/CODEOWNERS`](.github/CODEOWNERS) |
+| Vulnerability disclosure policy | [`SECURITY.md`](SECURITY.md) |
+| Branch protection as a script | [`demo/branch-protection.sh`](demo/branch-protection.sh) |
+| Copilot-assisted test generation | [`tests/golf.test.ts`](tests/golf.test.ts) |
+
+## The code
+
+[`src/golf.ts`](src/golf.ts) implements golf handicap scoring — the kind of small, rule-dense logic that makes a good Copilot demo because the rules are easy to state and easy to get subtly wrong.
+
+```ts
+import { computeStrokeIndex } from './src/golf';
+
+// A 12-handicap player on the 4th-hardest hole receives one stroke
+computeStrokeIndex(4, 4, 12);   // → 1
+```
+
+Exported types: `HoleInfo`, `ScorecardLine`.
+
+## Quick start
+
+Requires Node.js 18+.
 
 ```bash
+git clone https://github.com/amir0135/enterprise-dev-workflow-demo.git
+cd enterprise-dev-workflow-demo
+
 npm ci
-npm test
-npm run build
+npm test        # Jest
+npm run build   # tsc
 ```
 
-## Using GitHub Copilot
+Linting is configured via [`.eslintrc.js`](.eslintrc.js); test config lives in [`jest.config.js`](jest.config.js).
 
-Try these sample prompts in Copilot Chat:
+## Running the demo
 
-1. **Generate a function**: "Create a function that calculates the total score for a golf round given an array of hole scores"
-2. **Write tests**: "Write comprehensive Jest tests for the computeStrokeIndex function including edge cases"
-3. **Refactor code**: "Refactor the scorecard formatting to use a more functional approach with better error handling"
+The [`demo/`](demo/) directory contains the facilitator material:
 
-## Azure Boards Integration
-
-To link commits and PRs to Azure Boards work items:
-- Include `AB#123` in commit messages (replace 123 with your work item ID)
-- The Azure Boards app must be installed at the organization level
-- Work item references will appear automatically in linked PRs
-
-Example commit message:
-```
-feat: add handicap calculation AB#456
+```bash
+./demo/gh-setup.sh            # Create the repo and push initial state
+./demo/branch-protection.sh   # Apply branch protection rules via gh CLI
 ```
 
-## Development
+[`demo/demo-script.md`](demo/demo-script.md) is the walkthrough — the order to show things in and the talking points for each.
 
-- Uses TypeScript with Node.js
-- Testing with Jest
-- Linting with ESLint
-- GitHub Actions for CI/CD
+Both scripts require the [GitHub CLI](https://cli.github.com/) authenticated against an account with admin rights on the target repository.
 
-## Demo Flow
+## Azure Boards integration
 
-See `demo/demo-script.md` for a complete 10-minute presentation script.
+Commits and PRs reference work items using `AB#<id>` in the message body, which Azure Boards picks up automatically once the GitHub connection is configured. The demo script covers the setup.
+
+## Tech stack
+
+TypeScript · Jest · ESLint · GitHub Actions · CodeQL · Dependabot
+
+## License
+
+MIT — see [LICENSE](LICENSE).
